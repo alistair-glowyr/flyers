@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26",
+ "generated": "2026-11-27",
  "postal_code": "M6S1N3",
  "candidates": [
   {
@@ -14,37 +14,15 @@
    "reason": "flyer name is not allow-listed"
   },
   {
-   "store": "Walmart",
-   "merchant": "Walmart",
-   "flyer_id": 8156638,
-   "name": "Toy Shop",
-   "valid_from": "2026-10-15",
-   "valid_to": "2026-12-23",
-   "days": 70,
-   "selected": false,
-   "reason": "flyer name is not allow-listed"
-  },
-  {
    "store": "Costco",
    "merchant": "Costco",
    "flyer_id": 8237967,
    "name": "Flyer",
    "valid_from": "2026-11-23",
-   "valid_to": "2026-11-29",
-   "days": 7,
+   "valid_to": "2026-11-26",
+   "days": 4,
    "selected": false,
    "reason": "flyer name is not allow-listed"
-  },
-  {
-   "store": "No Frills",
-   "merchant": "No Frills",
-   "flyer_id": 8235323,
-   "name": "Weekly Flyer - Valid Thursday, November 26 - Wednesday, December 2",
-   "valid_from": "2026-11-26",
-   "valid_to": "2026-12-02",
-   "days": 7,
-   "selected": true,
-   "reason": "selected"
   },
   {
    "store": "Loblaws",
@@ -80,10 +58,10 @@
    "reason": "flyer name is not allow-listed"
   },
   {
-   "store": "FreshCo",
-   "merchant": "FreshCo",
-   "flyer_id": 8235624,
-   "name": "Weekly eFlyer 11/26 - 12/02",
+   "store": "No Frills",
+   "merchant": "No Frills",
+   "flyer_id": 8235323,
+   "name": "Weekly Flyer - Valid Thursday, November 26 - Wednesday, December 2",
    "valid_from": "2026-11-26",
    "valid_to": "2026-12-02",
    "days": 7,
@@ -157,10 +135,32 @@
    "reason": "flyer name is not allow-listed"
   },
   {
+   "store": "Walmart",
+   "merchant": "Walmart",
+   "flyer_id": 8156638,
+   "name": "Toy Shop",
+   "valid_from": "2026-10-15",
+   "valid_to": "2026-12-23",
+   "days": 70,
+   "selected": false,
+   "reason": "flyer name is not allow-listed"
+  },
+  {
    "store": "Loblaws",
    "merchant": "Loblaws",
    "flyer_id": 8235456,
    "name": "Weekly Flyer - Valid Thursday, November 26 - Wednesday, December 2",
+   "valid_from": "2026-11-26",
+   "valid_to": "2026-12-02",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
+   "store": "FreshCo",
+   "merchant": "FreshCo",
+   "flyer_id": 8235624,
+   "name": "Weekly eFlyer 11/26 - 12/02",
    "valid_from": "2026-11-26",
    "valid_to": "2026-12-02",
    "days": 7,
