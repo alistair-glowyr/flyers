@@ -74,6 +74,66 @@ def exact_unit_price(d, target_unit):
     return fl.convert_unit_price(d.get("unit_price"), d.get("unit"), target_unit)
 
 
+def summary_unit_weight_kg(summary_unit):
+    """Return the configured weekly-summary package weight in kilograms."""
+    if not summary_unit:
+        return None
+    if summary_unit.get("weight_kg") is not None:
+        return float(summary_unit["weight_kg"])
+    if summary_unit.get("weight_lb") is not None:
+        return float(summary_unit["weight_lb"]) * fl.LB_TO_KG
+    return None
+
+
+def summary_deal_price(d, summary_unit):
+    """Price a deal as one familiar summary package (tub or tray).
+
+    Weight-normalized listings are scaled to the configured package size. Listings
+    that only expose an each/package price use that advertised price as one package;
+    the summary unit is an intentional, category-specific display assumption.
+    """
+    if not d or not summary_unit:
+        return None
+    weight_kg = summary_unit_weight_kg(summary_unit)
+    source_unit = d.get("unit")
+    unit_price = d.get("unit_price")
+    if weight_kg is not None and unit_price is not None:
+        per_kg = fl.convert_unit_price(unit_price, source_unit, "kg")
+        if per_kg is not None:
+            return per_kg * weight_kg
+    price = d.get("price")
+    return float(price) if price is not None else None
+
+
+def summary_price_text(d, cat):
+    """Format the weekly-summary price in its familiar category-specific unit."""
+    summary_unit = cat.get("summary_unit")
+    if not summary_unit:
+        return unit_price_text(d, cat.get("display_unit")) or money(d.get("price"))
+    price = summary_deal_price(d, summary_unit)
+    if price is None:
+        return money(d.get("price"))
+    return f"{money(price)}/{esc(summary_unit['label'])}"
+
+
+def summary_baseline_price(baseline, summary_unit, display_unit):
+    """Return a baseline price in the unit used by the weekly summary."""
+    if not summary_unit:
+        return fl.baseline_unit_price(baseline, display_unit or "lb")
+    if not baseline or baseline.get("price") is None:
+        return None
+    weight_kg = summary_unit_weight_kg(summary_unit)
+    baseline_weight_lb = baseline.get("weight_lb")
+    if weight_kg is not None and baseline_weight_lb is not None:
+        baseline_weight_kg = float(baseline_weight_lb) * fl.LB_TO_KG
+        if baseline_weight_kg > 0:
+            return float(baseline["price"]) * weight_kg / baseline_weight_kg
+    if baseline.get("unit") in ("tray", "tub"):
+        return float(baseline["price"])
+    per_kg = fl.baseline_unit_price(baseline, "kg")
+    return per_kg * weight_kg if per_kg is not None and weight_kg is not None else None
+
+
 def baseline_comparison(d, baseline_price, target_unit, reference_name="baseline"):
     """Describe how an exact flyer unit price compares with its reference."""
     current = exact_unit_price(d, target_unit)
@@ -343,25 +403,36 @@ def build_watchlist(snapshot, history, cfg):
         matches = [d for d in deals if cat["id"] in d.get("categories", [])]
         pref = cat.get("preferred_unit")
         display_unit = cat.get("display_unit")
+        summary_unit = cat.get("summary_unit")
         baseline = cat.get("baseline") or {}
         baseline_price = fl.baseline_unit_price(baseline, display_unit or "lb")
+        summary_baseline = summary_baseline_price(baseline, summary_unit, display_unit)
         baseline_store = baseline.get("store", "Baseline")
 
         matches.sort(key=lambda d: watchlist_sort_key(d, pref))
-        best = matches[0] if matches else None
-        best_price = exact_unit_price(best, display_unit or "lb") if best else None
-        baseline_is_best = baseline_price is not None and (
-            best is None or (best_price is not None and baseline_price <= best_price)
+        if summary_unit:
+            comparable = [d for d in matches if summary_deal_price(d, summary_unit) is not None]
+            best = min(comparable, key=lambda d: summary_deal_price(d, summary_unit)) \
+                if comparable else (matches[0] if matches else None)
+            best_price = summary_deal_price(best, summary_unit)
+        else:
+            best = matches[0] if matches else None
+            best_price = exact_unit_price(best, display_unit or "lb") if best else None
+        baseline_is_best = summary_baseline is not None and (
+            best is None or (best_price is not None and summary_baseline <= best_price)
         )
 
         if baseline_is_best:
-            bu = f"{money(baseline_price)}{unit_label(display_unit or 'lb')}"
+            if summary_unit:
+                bu = f"{money(summary_baseline)}/{esc(summary_unit['label'])}"
+            else:
+                bu = f"{money(summary_baseline)}{unit_label(display_unit or 'lb')}"
             summary_rows += f"""<div class="sumrow"><span>{esc(cat.get('emoji', ''))}</span>
 <span class="cat">{esc(cat['label'])}</span>
 <span class="badge" style="background:{store_color(baseline_store)}">{esc(baseline_store)}</span>
 <span class="p">{bu}</span></div>"""
         elif best:
-            bu = unit_price_text(best, display_unit) or money(best["price"])
+            bu = summary_price_text(best, cat)
             summary_rows += f"""<div class="sumrow"><span>{esc(cat.get('emoji', ''))}</span>
 <span class="cat">{esc(summary_category_label(cat, best))}</span>
 <span class="badge" style="background:{store_color(best['store'])}">{esc(best['store'])}</span>

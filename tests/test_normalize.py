@@ -124,12 +124,19 @@ check("per-lb baseline", fl.baseline_unit_price({
 check("My Items unit-price text uses lb", site.unit_price_text({
     "unit_price": 10.00, "unit_price_low": None, "unit_price_high": None, "unit": "kg",
 }, "lb"), "$4.54/lb")
+check("yogurt summary scales a kg price to a 650 g tub", site.summary_deal_price({
+    "price": 5.00, "unit_price": 8.00, "unit": "kg",
+}, {"label": "650 g tub", "weight_kg": 0.65}), 5.20)
+check("tray summary treats an each price as one tray", site.summary_deal_price({
+    "price": 2.44, "unit_price": 2.44, "unit": "ea",
+}, {"label": "small tray", "weight_lb": 0.375}), 2.44)
 baseline_only_html = site.build_watchlist(
     {"deals": [], "generated": "2026-10-10", "postal_code": "TEST"},
     [],
     {"site_title": "Test", "history_days": 365, "watchlist": [{
         "id": "blackberries", "label": "Blackberries", "emoji": "🍇",
         "preferred_unit": "kg", "display_unit": "lb",
+        "summary_unit": {"label": "small tray", "weight_lb": 0.375},
         "baseline": {"store": "Green Thumb", "label": "Organic blackberries", "price": 3.00,
                      "unit": "tray", "weight_lb": 0.375,
                      "package_label": "6 oz tray"},
@@ -144,7 +151,7 @@ check("Green Thumb replaces the baseline label",
 check("blackberries appear in the weekly quick list",
       '<span class="cat">Blackberries</span>' in baseline_only_html, True)
 check("Green Thumb baseline is the quick-list choice",
-      '>Green Thumb</span>\n<span class="p">$8.00/lb</span>' in baseline_only_html, True)
+      '>Green Thumb</span>\n<span class="p">$3.00/small tray</span>' in baseline_only_html, True)
 
 green_thumb_wins_html = site.build_watchlist(
     {"deals": [{
@@ -157,14 +164,32 @@ green_thumb_wins_html = site.build_watchlist(
     {"site_title": "Test", "history_days": 365, "watchlist": [{
         "id": "strawberries", "label": "Strawberries", "emoji": "🍓",
         "preferred_unit": "kg", "display_unit": "lb",
+        "summary_unit": {"label": "standard tray", "weight_lb": 1.0},
         "baseline": {"store": "Green Thumb", "label": "Strawberries",
                      "price": 5.00, "unit": "tray", "weight_lb": 1.0},
     }]},
 )
 check("Green Thumb wins the quick list when cheaper than a flyer",
-      '>Green Thumb</span>\n<span class="p">$5.00/lb</span>' in green_thumb_wins_html, True)
+      '>Green Thumb</span>\n<span class="p">$5.00/standard tray</span>' in green_thumb_wins_html, True)
 check("flyer comparison names Green Thumb",
       "$1.00 above Green Thumb" in green_thumb_wins_html, True)
+
+yogurt_summary_html = site.build_watchlist(
+    {"deals": [{
+        "name": "Liberté yogurt tubs", "brand": "", "store": "Walmart",
+        "price": 3.47, "unit_price": 3.47, "unit_price_low": None,
+        "unit_price_high": None, "unit": "ea", "price_basis": "each",
+        "categories": ["yogurt"],
+    }], "generated": "2026-10-10", "postal_code": "TEST"},
+    [],
+    {"site_title": "Test", "history_days": 365, "watchlist": [{
+        "id": "yogurt", "label": "Yogurt", "emoji": "🥣",
+        "preferred_unit": "kg", "display_unit": "lb",
+        "summary_unit": {"label": "650 g tub", "weight_kg": 0.65},
+    }]},
+)
+check("yogurt quick list uses the familiar tub unit",
+      '<span class="p">$3.47/650 g tub</span>' in yogurt_summary_html, True)
 
 apple_summary_html = site.build_watchlist(
     {"deals": [{
