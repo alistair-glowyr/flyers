@@ -1,28 +1,17 @@
 {
- "generated": "2026-11-27",
+ "generated": "2026-12-02",
  "postal_code": "M6S1N3",
  "candidates": [
   {
    "store": "Loblaws",
    "merchant": "Loblaws",
-   "flyer_id": 8233574,
-   "name": "Black Friday",
-   "valid_from": "2026-11-19",
-   "valid_to": "2026-11-26",
-   "days": 8,
-   "selected": false,
-   "reason": "flyer name is not allow-listed"
-  },
-  {
-   "store": "Costco",
-   "merchant": "Costco",
-   "flyer_id": 8237967,
-   "name": "Flyer",
-   "valid_from": "2026-11-23",
-   "valid_to": "2026-11-26",
-   "days": 4,
-   "selected": false,
-   "reason": "flyer name is not allow-listed"
+   "flyer_id": 8235456,
+   "name": "Weekly Flyer - Valid Thursday, November 26 - Wednesday, December 2",
+   "valid_from": "2026-11-26",
+   "valid_to": "2026-12-02",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
   },
   {
    "store": "Loblaws",
@@ -36,15 +25,37 @@
    "reason": "flyer name is not allow-listed"
   },
   {
-   "store": "Costco",
-   "merchant": "Costco",
-   "flyer_id": 8237570,
-   "name": "Costco Grocery",
-   "valid_from": "2026-11-23",
-   "valid_to": "2026-11-29",
+   "store": "Loblaws",
+   "merchant": "Loblaws",
+   "flyer_id": 8252039,
+   "name": "Weekly Flyer - Valid Thursday, December 3 - Wednesday, December 9",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-09",
    "days": 7,
    "selected": true,
    "reason": "selected"
+  },
+  {
+   "store": "No Frills",
+   "merchant": "No Frills",
+   "flyer_id": 8251335,
+   "name": "Weekly Flyer - Valid Thursday, December 3 - Wednesday, December 9",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-09",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
+   "store": "Walmart",
+   "merchant": "Walmart",
+   "flyer_id": 8231923,
+   "name": "Black Friday",
+   "valid_from": "2026-11-25",
+   "valid_to": "2026-12-02",
+   "days": 8,
+   "selected": false,
+   "reason": "flyer name is not allow-listed"
   },
   {
    "store": "Loblaws",
@@ -58,12 +69,12 @@
    "reason": "flyer name is not allow-listed"
   },
   {
-   "store": "No Frills",
-   "merchant": "No Frills",
-   "flyer_id": 8235323,
-   "name": "Weekly Flyer - Valid Thursday, November 26 - Wednesday, December 2",
-   "valid_from": "2026-11-26",
-   "valid_to": "2026-12-02",
+   "store": "Costco",
+   "merchant": "Costco",
+   "flyer_id": 8253340,
+   "name": "Costco Grocery",
+   "valid_from": "2026-11-30",
+   "valid_to": "2026-12-06",
    "days": 7,
    "selected": true,
    "reason": "selected"
@@ -91,6 +102,39 @@
    "reason": "flyer name is not allow-listed"
   },
   {
+   "store": "No Frills",
+   "merchant": "No Frills",
+   "flyer_id": 8235323,
+   "name": "Weekly Flyer - Valid Thursday, November 26 - Wednesday, December 2",
+   "valid_from": "2026-11-26",
+   "valid_to": "2026-12-02",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
+   "store": "Walmart",
+   "merchant": "Walmart",
+   "flyer_id": 8234096,
+   "name": "Flyer",
+   "valid_from": "2026-11-26",
+   "valid_to": "2026-12-02",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
+   "store": "FreshCo",
+   "merchant": "FreshCo",
+   "flyer_id": 8235624,
+   "name": "Weekly eFlyer 11/26 - 12/02",
+   "valid_from": "2026-11-26",
+   "valid_to": "2026-12-02",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
    "store": "FreshCo",
    "merchant": "FreshCo",
    "flyer_id": 8224627,
@@ -115,22 +159,11 @@
   {
    "store": "Walmart",
    "merchant": "Walmart",
-   "flyer_id": 8231923,
-   "name": "Black Friday",
-   "valid_from": "2026-11-25",
+   "flyer_id": 8231931,
+   "name": "Cyber Week",
+   "valid_from": "2026-11-29",
    "valid_to": "2026-12-02",
-   "days": 8,
-   "selected": false,
-   "reason": "flyer name is not allow-listed"
-  },
-  {
-   "store": "Walmart",
-   "merchant": "Walmart",
-   "flyer_id": 8226662,
-   "name": "Entertaining Digest",
-   "valid_from": "2026-11-26",
-   "valid_to": "2026-12-23",
-   "days": 28,
+   "days": 4,
    "selected": false,
    "reason": "flyer name is not allow-listed"
   },
@@ -146,23 +179,45 @@
    "reason": "flyer name is not allow-listed"
   },
   {
-   "store": "Loblaws",
-   "merchant": "Loblaws",
-   "flyer_id": 8235456,
-   "name": "Weekly Flyer - Valid Thursday, November 26 - Wednesday, December 2",
+   "store": "Walmart",
+   "merchant": "Walmart",
+   "flyer_id": 8250693,
+   "name": "Holiday Gifting",
+   "valid_from": "2026-12-02",
+   "valid_to": "2026-12-23",
+   "days": 22,
+   "selected": false,
+   "reason": "flyer name is not allow-listed"
+  },
+  {
+   "store": "Walmart",
+   "merchant": "Walmart",
+   "flyer_id": 8226662,
+   "name": "Entertaining Digest",
    "valid_from": "2026-11-26",
-   "valid_to": "2026-12-02",
+   "valid_to": "2026-12-23",
+   "days": 28,
+   "selected": false,
+   "reason": "flyer name is not allow-listed"
+  },
+  {
+   "store": "Costco",
+   "merchant": "Costco",
+   "flyer_id": 8253370,
+   "name": "Flyer",
+   "valid_from": "2026-11-30",
+   "valid_to": "2026-12-06",
    "days": 7,
-   "selected": true,
-   "reason": "selected"
+   "selected": false,
+   "reason": "flyer name is not allow-listed"
   },
   {
    "store": "FreshCo",
    "merchant": "FreshCo",
-   "flyer_id": 8235624,
-   "name": "Weekly eFlyer 11/26 - 12/02",
-   "valid_from": "2026-11-26",
-   "valid_to": "2026-12-02",
+   "flyer_id": 8251262,
+   "name": "Weekly eFlyer 12/03 - 12/09",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-09",
    "days": 7,
    "selected": true,
    "reason": "selected"
@@ -170,13 +225,24 @@
   {
    "store": "Walmart",
    "merchant": "Walmart",
-   "flyer_id": 8234096,
+   "flyer_id": 8249527,
    "name": "Flyer",
-   "valid_from": "2026-11-26",
-   "valid_to": "2026-12-02",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-09",
    "days": 7,
    "selected": true,
    "reason": "selected"
+  },
+  {
+   "store": "Loblaws",
+   "merchant": "Loblaws",
+   "flyer_id": 8251348,
+   "name": "Chanukah Book",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-23",
+   "days": 21,
+   "selected": false,
+   "reason": "flyer name is not allow-listed"
   }
  ]
 }
