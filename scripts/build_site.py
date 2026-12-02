@@ -90,7 +90,8 @@ def summary_deal_price(d, summary_unit):
 
     Weight-normalized listings are scaled to the configured package size. Listings
     that only expose an each/package price use that advertised price as one package;
-    the summary unit is an intentional, category-specific display assumption.
+    categories with ``require_weight`` instead omit deals whose package weight is
+    unknown, preventing a smaller package from looking like the configured size.
     """
     if not d or not summary_unit:
         return None
@@ -101,6 +102,8 @@ def summary_deal_price(d, summary_unit):
         per_kg = fl.convert_unit_price(unit_price, source_unit, "kg")
         if per_kg is not None:
             return per_kg * weight_kg
+    if weight_kg is not None and summary_unit.get("require_weight"):
+        return None
     price = d.get("price")
     return float(price) if price is not None else None
 
@@ -400,7 +403,7 @@ def build_watchlist(snapshot, history, cfg):
     # -- "where to go" summary: best store per category this week
     summary_rows, sections = "", ""
     for ci, cat in enumerate(cfg["watchlist"]):
-        matches = [d for d in deals if cat["id"] in d.get("categories", [])]
+        matches = [d for d in deals if fl.row_matches_category(cat, d)]
         pref = cat.get("preferred_unit")
         display_unit = cat.get("display_unit")
         summary_unit = cat.get("summary_unit")
@@ -413,7 +416,7 @@ def build_watchlist(snapshot, history, cfg):
         if summary_unit:
             comparable = [d for d in matches if summary_deal_price(d, summary_unit) is not None]
             best = min(comparable, key=lambda d: summary_deal_price(d, summary_unit)) \
-                if comparable else (matches[0] if matches else None)
+                if comparable else None
             best_price = summary_deal_price(best, summary_unit)
         else:
             best = matches[0] if matches else None

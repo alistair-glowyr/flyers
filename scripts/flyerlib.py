@@ -428,11 +428,33 @@ def matches_category(cat, name, brand=""):
         return False
     if _matches_any(text, cat.get("exclude_any", [])):
         return False
+    weight_rules = cat.get("package_weight_rules") or []
+    package = _package_size(name) if weight_rules else None
+    if package:
+        kind, quantities, unit, _ = package
+        if kind != "exact" or unit != "kg" or len(quantities) != 1:
+            return False
+        weight_g = quantities[0] * 1000
+        matching_rules = [rule for rule in weight_rules
+                          if _matches_any(text, rule.get("match_any", []))]
+        if not any(abs(weight_g - float(allowed)) < 0.01
+                   for rule in matching_rules
+                   for allowed in rule.get("weights_g", [])):
+            return False
     return True
 
 
 def categorize(watchlist, name, brand=""):
     return [c["id"] for c in watchlist if matches_category(c, name, brand)]
+
+
+def row_matches_category(cat, row):
+    """Revalidate cached category labels when the current rule is available."""
+    if cat["id"] not in (row.get("categories") or []):
+        return False
+    if not cat.get("match_any"):
+        return True
+    return matches_category(cat, row.get("name") or "", row.get("brand") or "")
 
 
 def deal_key(row):
@@ -519,7 +541,7 @@ def category_stats(history_rows, watchlist, window_days=365, today=None):
         for r in history_rows:
             if (r.get("date") or "") < cutoff or r.get("unit_price") is None:
                 continue
-            if cat["id"] not in (r.get("categories") or []):
+            if not row_matches_category(cat, r):
                 continue
             buckets.setdefault(r.get("unit", "ea"), []).append(r["unit_price"])
         per_unit = {}

@@ -34,12 +34,17 @@
       "emoji": "🥣",
       "match_any": ["yogurt*", "yogourt*", "yoghurt*"],
       "require_any": ["krema", "liberte"],
-      "exclude_any": ["gerber", "puree", "drink*", "beverage*", "covered", "pretzel*", "raisin*", "bar*", "tube*"],
+      "exclude_any": ["gerber", "puree", "drink*", "beverage*", "covered", "pretzel*", "raisin*", "bar*", "tube*", "rice pudding", "kozy shack"],
+      "package_weight_rules": [
+        {"match_any": ["krema"], "weights_g": [650]},
+        {"match_any": ["liberte"], "weights_g": [300, 650]}
+      ],
       "preferred_unit": "kg",
       "display_unit": "lb",
       "summary_unit": {
         "label": "650 g tub",
-        "weight_kg": 0.65
+        "weight_kg": 0.65,
+        "require_weight": true
       }
     },
     {

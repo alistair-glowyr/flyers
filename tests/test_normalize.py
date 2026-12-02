@@ -126,7 +126,10 @@ check("My Items unit-price text uses lb", site.unit_price_text({
 }, "lb"), "$4.54/lb")
 check("yogurt summary scales a kg price to a 650 g tub", site.summary_deal_price({
     "price": 5.00, "unit_price": 8.00, "unit": "kg",
-}, {"label": "650 g tub", "weight_kg": 0.65}), 5.20)
+}, {"label": "650 g tub", "weight_kg": 0.65, "require_weight": True}), 5.20)
+check("strict yogurt summary rejects an unknown tub size", site.summary_deal_price({
+    "price": 2.00, "unit_price": 2.00, "unit": "ea",
+}, {"label": "650 g tub", "weight_kg": 0.65, "require_weight": True}), None)
 check("tray summary treats an each price as one tray", site.summary_deal_price({
     "price": 2.44, "unit_price": 2.44, "unit": "ea",
 }, {"label": "small tray", "weight_lb": 0.375}), 2.44)
@@ -177,19 +180,27 @@ check("flyer comparison names Green Thumb",
 yogurt_summary_html = site.build_watchlist(
     {"deals": [{
         "name": "Liberté yogurt tubs", "brand": "", "store": "Walmart",
-        "price": 3.47, "unit_price": 3.47, "unit_price_low": None,
+        "price": 2.00, "unit_price": 2.00, "unit_price_low": None,
         "unit_price_high": None, "unit": "ea", "price_basis": "each",
+        "categories": ["yogurt"],
+    }, {
+        "name": "Liberté yogurt tubs, 300 g", "brand": "", "store": "FreshCo",
+        "price": 3.00, "unit_price": 10.00, "unit_price_low": None,
+        "unit_price_high": None, "unit": "kg", "price_basis": "package",
         "categories": ["yogurt"],
     }], "generated": "2026-10-10", "postal_code": "TEST"},
     [],
     {"site_title": "Test", "history_days": 365, "watchlist": [{
         "id": "yogurt", "label": "Yogurt", "emoji": "🥣",
         "preferred_unit": "kg", "display_unit": "lb",
-        "summary_unit": {"label": "650 g tub", "weight_kg": 0.65},
+        "summary_unit": {"label": "650 g tub", "weight_kg": 0.65,
+                         "require_weight": True},
     }]},
 )
-check("yogurt quick list uses the familiar tub unit",
-      '<span class="p">$3.47/650 g tub</span>' in yogurt_summary_html, True)
+check("yogurt quick list scales a 300 g deal to 650 g",
+      '<span class="p">$6.50/650 g tub</span>' in yogurt_summary_html, True)
+check("unknown $2 yogurt tub does not win the quick list",
+      '<span class="p">$2.00/650 g tub</span>' in yogurt_summary_html, False)
 
 apple_summary_html = site.build_watchlist(
     {"deals": [{
@@ -219,8 +230,20 @@ def cats(name, brand=""):
     return fl.categorize(wl, name, brand)
 
 
-check("krema yogurt matches", cats("KREMA GREEK YOGURT, 500 g", "Krema"), ["yogurt"])
+check("krema 650 g yogurt matches", cats("OLYMPIC KREMA YOGURT, 650 g", "Olympic"), ["yogurt"])
 check("liberte accent matches", cats("LIBERTÉ MÉDITERRANÉE YOGURT, 650 g", "Liberté"), ["yogurt"])
+check("liberte 300 g yogurt matches", cats("LIBERTÉ MÉDITERRANÉE YOGURT, 300 g", "Liberté"), ["yogurt"])
+check("weightless Walmart liberte tub matches", cats("Liberté Méditerranée yogurt tubs", "Liberté"), ["yogurt"])
+check("krema 300 g yogurt excluded", cats("KREMA GREEK YOGURT, 300 g", "Krema"), [])
+check("krema 500 g yogurt excluded", cats("KREMA GREEK YOGURT, 500 g", "Krema"), [])
+check("liberte 750 g yogurt excluded", cats("LIBERTÉ GREEK YOGURT, 750 g", "Liberté"), [])
+check("liberte size range excluded", cats("Liberté Greek Yogurt 650-750 g", "Liberté"), [])
+check("liberte 1 kg yogurt excluded", cats("LIBERTÉ GREEK YOGURT, 1 KG", "Liberté"), [])
+check("rice pudding combo excluded", cats("Liberté Méditerranée yogurt or Kozy Shack rice pudding tubs", "Liberté Méditerranée"), [])
+check("cached rice pudding category is revalidated", fl.row_matches_category(wl[0], {
+    "name": "Liberté Méditerranée yogurt or Kozy Shack rice pudding tubs",
+    "brand": "Liberté Méditerranée", "categories": ["yogurt"],
+}), False)
 check("other yogurt brand no match", cats("SELECTION YOGURT TUBES, 8x60 g", "Selection"), [])
 check("gerber excluded", cats("Gerber Apple Banana Blueberry Yogurt Purée", "Gerber"), [])
 check("blueberries match", cats("BLUEBERRIES, 1 PINT"), ["blueberries"])

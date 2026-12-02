@@ -37,8 +37,9 @@ and watchlist, so do not put private information in `config.json`.
 | `flyer_rules` | Per-store allow-list for weekly flyer names. Seasonal, beauty, clothing, and other catalogues are rejected. |
 | `flyer_max_days` | Rejects unusually long catalogue validity windows. |
 | `watchlist` | Strict whole-word or phrase matching rules. A pattern ending in `*` is a word-prefix, such as `blueberr*`. |
+| `watchlist[].package_weight_rules` | Optional brand/term-specific exact package-weight allow-list. Listings with a stated weight must match; listings whose flyer title omits the weight remain eligible. |
 | `watchlist[].display_unit` | Unit used on My Items. Weight-based items are displayed per pound. |
-| `watchlist[].summary_unit` | Optional familiar package used only by “Where to go this week”, such as a 650 g yogurt tub or small berry tray. |
+| `watchlist[].summary_unit` | Optional familiar package used only by “Where to go this week”, such as a 650 g yogurt tub or small berry tray. Set `require_weight` to omit unknown-size offers instead of treating them as that package size. |
 | `watchlist[].baseline` | Optional non-flyer reference price. Tray prices include a weight so they can be compared per pound. |
 | `watchlist[].baseline.store` | Store name shown for the reference price and used when it wins the weekly summary. |
 | `item_detail_scope` | `watchlist_candidates` enriches only plausible watchlist items; `all` and `none` are available for debugging. |
@@ -62,7 +63,7 @@ pound. Configured baselines retain their original tray or per-pound price and sh
 equivalent per-pound value beside current flyer deals.
 
 The “Where to go this week” summary uses familiar shopping units where configured:
-a 650 g tub for yogurt, a small tray for raspberries and blackberries, and a standard
+a 650 g equivalent tub for yogurt, a small tray for raspberries and blackberries, and a standard
 tray for blueberries and strawberries. Apples, oranges, and other produce remain per
 pound. The detailed deal cards and historical statistics keep their comparable
 per-pound units.
