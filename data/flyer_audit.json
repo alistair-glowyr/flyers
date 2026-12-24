@@ -1,37 +1,26 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-24",
  "postal_code": "M6S1N3",
  "candidates": [
   {
-   "store": "Walmart",
-   "merchant": "Walmart",
-   "flyer_id": 8226662,
-   "name": "Entertaining Digest",
-   "valid_from": "2026-11-26",
-   "valid_to": "2026-12-23",
-   "days": 28,
-   "selected": false,
-   "reason": "flyer name is not allow-listed"
+   "store": "Costco",
+   "merchant": "Costco",
+   "flyer_id": 8291420,
+   "name": "Costco Grocery",
+   "valid_from": "2026-12-21",
+   "valid_to": "2026-12-27",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
   },
   {
    "store": "Walmart",
    "merchant": "Walmart",
-   "flyer_id": 8156638,
-   "name": "Toy Shop",
-   "valid_from": "2026-10-15",
-   "valid_to": "2026-12-23",
-   "days": 70,
-   "selected": false,
-   "reason": "flyer name is not allow-listed"
-  },
-  {
-   "store": "Loblaws",
-   "merchant": "Loblaws",
-   "flyer_id": 8278237,
-   "name": "Weekly Flyer - Valid Thursday, December 17 - Wednesday, December 23",
-   "valid_from": "2026-12-17",
-   "valid_to": "2026-12-24",
-   "days": 8,
+   "flyer_id": 8275392,
+   "name": "Flyer",
+   "valid_from": "2026-12-25",
+   "valid_to": "2026-12-30",
+   "days": 6,
    "selected": true,
    "reason": "selected"
   },
@@ -47,28 +36,6 @@
    "reason": "selected"
   },
   {
-   "store": "No Frills",
-   "merchant": "No Frills",
-   "flyer_id": 8278041,
-   "name": "Weekly Flyer - Valid Thursday, December 17 - Thursday, December 24",
-   "valid_from": "2026-12-17",
-   "valid_to": "2026-12-24",
-   "days": 8,
-   "selected": true,
-   "reason": "selected"
-  },
-  {
-   "store": "Walmart",
-   "merchant": "Walmart",
-   "flyer_id": 8250693,
-   "name": "Holiday Gifting",
-   "valid_from": "2026-12-02",
-   "valid_to": "2026-12-23",
-   "days": 22,
-   "selected": false,
-   "reason": "flyer name is not allow-listed"
-  },
-  {
    "store": "FreshCo",
    "merchant": "FreshCo",
    "flyer_id": 8269142,
@@ -80,15 +47,59 @@
    "reason": "selected"
   },
   {
-   "store": "Loblaws",
-   "merchant": "Loblaws",
-   "flyer_id": 8194189,
-   "name": "Toy Book - Valid Thursday, October 22 - Wednesday, December 30",
-   "valid_from": "2026-10-22",
+   "store": "No Frills",
+   "merchant": "No Frills",
+   "flyer_id": 8288540,
+   "name": "Weekly Flyer - Valid Friday, December 25 - Thursday, December 31",
+   "valid_from": "2026-12-25",
+   "valid_to": "2026-12-31",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
+   "store": "No Frills",
+   "merchant": "No Frills",
+   "flyer_id": 8278041,
+   "name": "Weekly Flyer - Valid Thursday, December 17 - Thursday, December 24",
+   "valid_from": "2026-12-17",
+   "valid_to": "2026-12-24",
+   "days": 8,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
+   "store": "FreshCo",
+   "merchant": "FreshCo",
+   "flyer_id": 8285209,
+   "name": "Weekly eFlyer 12/25 - 12/31",
+   "valid_from": "2026-12-25",
+   "valid_to": "2026-12-31",
+   "days": 7,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
+   "store": "Walmart",
+   "merchant": "Walmart",
+   "flyer_id": 8275384,
+   "name": "Boxing Week",
+   "valid_from": "2026-12-20",
    "valid_to": "2026-12-30",
-   "days": 70,
+   "days": 11,
    "selected": false,
    "reason": "flyer name is not allow-listed"
+  },
+  {
+   "store": "Loblaws",
+   "merchant": "Loblaws",
+   "flyer_id": 8278237,
+   "name": "Weekly Flyer - Valid Thursday, December 17 - Wednesday, December 23",
+   "valid_from": "2026-12-17",
+   "valid_to": "2026-12-24",
+   "days": 8,
+   "selected": true,
+   "reason": "selected"
   },
   {
    "store": "Loblaws",
@@ -104,33 +115,33 @@
   {
    "store": "Loblaws",
    "merchant": "Loblaws",
-   "flyer_id": 8251348,
-   "name": "Chanukah Book",
-   "valid_from": "2026-12-03",
-   "valid_to": "2026-12-23",
-   "days": 21,
+   "flyer_id": 8288833,
+   "name": "Weekly Flyer - Valid Saturday, December 26 - Tuesday, December 29",
+   "valid_from": "2026-12-26",
+   "valid_to": "2026-12-29",
+   "days": 4,
+   "selected": true,
+   "reason": "selected"
+  },
+  {
+   "store": "Loblaws",
+   "merchant": "Loblaws",
+   "flyer_id": 8194189,
+   "name": "Toy Book - Valid Thursday, October 22 - Wednesday, December 30",
+   "valid_from": "2026-10-22",
+   "valid_to": "2026-12-30",
+   "days": 70,
    "selected": false,
    "reason": "flyer name is not allow-listed"
   },
   {
    "store": "Costco",
    "merchant": "Costco",
-   "flyer_id": 8281403,
-   "name": "Costco Grocery",
-   "valid_from": "2026-12-14",
-   "valid_to": "2026-12-20",
-   "days": 7,
-   "selected": true,
-   "reason": "selected"
-  },
-  {
-   "store": "Costco",
-   "merchant": "Costco",
-   "flyer_id": 8281241,
+   "flyer_id": 8288821,
    "name": "Flyer",
-   "valid_from": "2026-12-14",
-   "valid_to": "2026-12-20",
-   "days": 7,
+   "valid_from": "2026-12-21",
+   "valid_to": "2027-01-03",
+   "days": 14,
    "selected": false,
    "reason": "flyer name is not allow-listed"
   }
